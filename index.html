@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Signing in…</title></head>
+<body>
+  <p style="font-family:sans-serif;color:#555;">Signing you in… this window should close automatically.</p>
+  <script>
+    // This tiny page's only job: Google's OAuth sign-in redirects the
+    // POPUP window to here (this page's own domain, which Google is
+    // willing to authorize -- unlike script.googleusercontent.com, the
+    // domain the AR Dashboard's own page actually runs in, which Google
+    // never allows registering). It then relays the resulting token
+    // fragment back to the window that opened this popup via postMessage,
+    // and closes itself. It stores nothing, sends the token nowhere else,
+    // and never talks to any server of its own.
+    if (window.opener) {
+      window.opener.postMessage({ source: 'ar_dashboard_oauth', hash: window.location.hash }, '*');
+    }
+    window.close();
+  </script>
+</body>
+</html>
